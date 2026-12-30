@@ -594,14 +594,14 @@ void Stokes::StokesFSI<dim>::assemble_system()
         // cell's active fe index to determine whether or not ghost penalty terms should be applied.
         // In deal.ii v.9.8.0, this classification is amended and no workaround need to be applied.
         // Hence, we will only add g_u_u depending on the package version.
-#if defined(DEAL_II_LESS_9_8_0)
+#if !DEAL_II_VERSION_GTE(9, 8, 0)
         bool cell_contains_solid = false;
 #endif
 
         // Solid bulk terms.
         if (inside_fe_values_solid)
           {
-#if defined(DEAL_II_LESS_9_8_0)
+#if !DEAL_II_VERSION_GTE(9, 8, 0)
             cell_contains_solid = true;
 #endif
 
@@ -924,7 +924,7 @@ void Stokes::StokesFSI<dim>::assemble_system()
                                     (rho_s * g_v_s + k * 2. * mu * g_u_v) *
                                     fe_interface_values.JxW(q);
 
-#if defined(DEAL_II_LESS_9_8_0)
+#if !DEAL_II_VERSION_GTE(9, 8, 0)
                                 if (!cell_contains_solid)
                                   {
                                     Tensor<1, dim> jumps_u_grad_i =
