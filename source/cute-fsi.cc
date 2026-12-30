@@ -817,7 +817,7 @@ void Stokes::StokesFSI<dim>::assemble_system()
                      q < n_interface_q_points;
                      ++q)
                   {
-                    const Tensor<1,dim> normal = fe_interface_values.normal(q);
+                    const Tensor<1,dim> normal = fe_interface_values.normal_vector(q);
                     for (unsigned int i = 0; i < n_interface_dofs; ++i)
                       {
                         Tensor<1,dim> jumps_v_f_grad_i;
